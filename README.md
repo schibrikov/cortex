@@ -8,17 +8,16 @@ All you need for memory is Python and Git. Connect [MCPHub](https://github.com/s
 
 ## Quick start
 
-Use macOS or Linux with Python 3.11+, Git at `/usr/bin/git` and a working Python venv installation. To get started, run
+Use macOS or Linux with Git at `/usr/bin/git` and [uv](https://docs.astral.sh/uv/getting-started/installation/). uv manages Python 3.11+ and the project dependencies. To get started, run
 
 ```sh
 git clone https://github.com/schibrikov/cortex.git
 cd cortex
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m unittest -v
+uv sync --locked
+uv run --locked python -m unittest -v
 ```
 
-Register a stdio server in your MCP client. Replace both example paths with absolute paths on the machine running Cortex.
+Register a stdio server in your MCP client. The launcher uses the environment created by uv directly, so the client does not need uv on its PATH. Run `uv sync --locked` again after pulling dependency updates. Replace both example paths with absolute paths on the machine running Cortex.
 
 ```json
 {
@@ -86,7 +85,7 @@ The included macOS launchd helper installs a login service for a fresh local MCP
 ```sh
 mkdir -m 700 hub
 (cd hub && npm install --ignore-scripts --save-exact @samanhappy/mcphub@1.3.13)
-echo '{}' | .venv/bin/python hub_init.py
+echo '{}' | uv run --locked python hub_init.py
 ```
 
 Open [the local dashboard](http://localhost:34731/) and use the admin account. The generated initial password is stored under `ADMIN_PASSWORD` in the private `hub.env` file. Change it in the dashboard. Add upstreams there, then refresh your MCP client. The setup helper creates an all-access system key. Protect the service directory, settings, logs and keys.

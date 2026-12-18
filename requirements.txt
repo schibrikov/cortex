@@ -1,2 +1,0 @@
-mcp==1.30.0
-pydantic-monty==1.7.0
